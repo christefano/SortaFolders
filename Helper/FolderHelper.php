@@ -26,7 +26,36 @@ class FolderHelper extends Base
             'programs'       => array('program', 'programs', 'Programs'),
             'project_groups' => array('project group', 'project groups', 'Project groups'),
             'spaces'         => array('space', 'spaces', 'Spaces'),
+            'workspaces'     => array('workspace', 'workspaces', 'Workspaces'),
         );
+    }
+
+    /**
+     * Top-level addresses that Kanboard or another plugin already answers (core routes, web root names, plugin names).
+     * A term whose plural lands on one of these cannot be used for the folder page address. SortaFolders keeps its own copy
+     * of the list so it still stands alone.
+     */
+    const BANNED_SLUGS = array(
+        'analytics', 'b', 'board', 'cronjob', 'dashboard', 'documentation', 'export', 'extensions', 'feed',
+        'forgot-password', 'group', 'groups', 'ical', 'invite', 'l', 'list', 'login', 'logout', 'my-activity',
+        'p', 'project', 'projects', 'public', 'search', 'settings', 't', 'task', 'user', 'users',
+        'api', 'app', 'assets', 'changelog', 'cli', 'composer', 'config', 'data', 'doc', 'draftpunk', 'files',
+        'healthcheck', 'index', 'jsonrpc', 'libs', 'plugins', 'robots', 'favicon', 'vendor', 'web',
+        'plugin', 'oauth', 'twofactor', 'avatar', 'captcha', 'webhook', 'webhooks', 'calendar', 'gantt',
+        'timetable', 'budget', 'metadata', 'github', 'gitlab', 'gitea', 'bitbucket', 'slack', 'telegram',
+        'mattermost', 'discord', 'ntfy', 'jabber', 'sendgrid', 'mailgun', 'postmark', 'smtp', 'ldap', 'reverseproxy',
+        'customizer', 'mailmagik', 'bigboard', 'busybee', 'commenttater', 'hmmyeah', 'hhmmyeah', 'kando',
+        'notkanboard', 'notifyme', 'skinjob', 'tagalong', 'urlcleaner', 'kanbox',
+    );
+
+    /**
+     * The address segment a term's plural gives (spaces and case folded, as the route uses it), or null when it is free.
+     */
+    public static function bannedSlugFor($plural)
+    {
+        $slug = strtolower(str_replace(' ', '-', (string) $plural));
+
+        return in_array($slug, self::BANNED_SLUGS, true) ? $slug : null;
     }
 
     const ICON_KEY = 'sortafolders_icon';

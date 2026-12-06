@@ -11,6 +11,7 @@ use Kanboard\Plugin\SortaFolders\Model\AccessModel;
 use Kanboard\Plugin\SortaFolders\Model\FolderModel;
 use Kanboard\Plugin\SortaFolders\Model\HealthModel;
 use Kanboard\Plugin\SortaFolders\Model\LinkCountModel;
+use Kanboard\Plugin\SortaFolders\Model\ListenerModel;
 use Kanboard\Plugin\SortaFolders\Model\NoteModel;
 
 class Plugin extends Base
@@ -44,6 +45,21 @@ class Plugin extends Base
         };
 
         $this->helper->register('sortaFolders', FolderHelper::class);
+
+        // Project data another interface may ask for. Without one, nothing calls these.
+        $this->container['sortaListener'] = function ($c) {
+            return new ListenerModel($c);
+        };
+        $this->hook->on('kanbox:project:folders', function ($user_id, array $project_ids) {
+            return $this->sortaListener->folders($project_ids);
+        });
+        // KanDo's command palette asks every plugin for commands. Without KanDo, nothing calls this.
+        $this->hook->on('kando:commands', function (array $user, $projectId) {
+            return $this->sortaListener->commands($user);
+        });
+        $this->hook->on('kanbox:projects:hidden', function ($user_id) {
+            return $this->sortaListener->hidden();
+        });
         $this->helper->register('sortaDashboard', DashboardHelper::class);
 
         $this->applicationAccessMap->add('FolderAdminController', '*', Role::APP_ADMIN);
@@ -117,6 +133,7 @@ class Plugin extends Base
         foreach ($slugs as $slug) {
             $this->route->addRoute('/'.$slug, 'FolderController', 'show', 'SortaFolders');
             $this->route->addRoute('/'.$slug.'/:folder_id', 'FolderController', 'show', 'SortaFolders');
+            $this->route->addRoute('/'.$slug.'/:folder_id/notes', 'NoteController', 'index', 'SortaFolders');
         }
 
         $this->route->addRoute('/settings/sortafolders', 'FolderAdminController', 'index', 'SortaFolders');
@@ -149,7 +166,8 @@ class Plugin extends Base
         $this->template->hook->attach('template:project:sidebar', 'SortaFolders:hook/project_sidebar');
         $this->template->hook->attach('template:dashboard:project:after-title', 'SortaFolders:hook/badge');
         $this->template->hook->attach('template:project:header:before', 'SortaFolders:hook/badge');
-        $this->template->hook->attach('template:project:header:after', 'SortaFolders:hook/motd');
+        // Overview page only (core's own hook, above the project description). Never on a board, list, or task page.
+        $this->template->hook->attach('template:project-overview:before-description', 'SortaFolders:hook/motd');
     }
 
     /**
@@ -199,7 +217,7 @@ class Plugin extends Base
 
     public function getPluginVersion()
     {
-        return '1.0.2';
+        return '1.0.4';
     }
 
     public function getPluginHomepage()

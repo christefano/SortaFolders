@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.4
+
+- Updated README's *Other plugins* section with descriptions and links for [DraftPunk](https://github.com/christefano/DraftPunk), [HmmYeah](https://github.com/christefano/HmmYeah), [KanDo](https://github.com/christefano/KanDo), [LoveTheme](https://github.com/christefano/LoveTheme), and [TimeLord](https://github.com/christefano/TimeLord).
+- The folder description box shows on the project overview page only. It used to show on every project page (first board pages, then task pages too). It sits above the project description, in Kanboard's own overview, so every skin draws it with the page.
+- On a project page the folder badge sits inline after the project name in the page title. It used to float at the far right and wrapped the view tabs on narrow screens.
+- Adds each visible folder to the KanDo command palette through the `kando:commands` hook. Nothing changes without KanDo.
+- Text in the folder lists and the settings and folder access tables is the same size as the text around it. It was 80% to 90%, and Kanboard shrinks tables to 90%. The count badge stays small.
+- The folder and project rows look like Kanboard's own project rows: flat, with thin separators and core's stripes and hover. Nested rows step in a little, with a guide line.
+- Adds an *Expand all* and *Collapse all* button next to *Sort*. It opens or closes every folder at every depth, and your choice is remembered like a single click.
+- Folders now work on pages a skin draws after load. Before, a skin could leave them without open and closed memory.
+- Tested up to Kanboard 1.2.58.
+
+## v1.0.3
+
+- Added Workspaces as a folder term. The labels use workspace or workspaces as appropriate, and the folder pages use /workspaces.
+
 ## v1.0.2
 
 - Folder pages now use the term an admin picks for folders in their address, so with "Spaces" a folder opens at `/spaces/5` and *My spaces* at `/spaces`. A term with two words uses a hyphen (`/project-groups/5`). The `/folders` and `/folders/5` addresses still work, so saved links don't break.

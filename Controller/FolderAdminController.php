@@ -93,6 +93,15 @@ class FolderAdminController extends BaseController
             $key = 'default';
         }
 
+        $terms = FolderHelper::getTerms();
+        $banned = FolderHelper::bannedSlugFor($terms[$key][1]);
+
+        if ($banned !== null) {
+            $this->flash->failure(t('The address /%s is already in use. Pick a different term.', $banned));
+            $this->goToIndex();
+            return;
+        }
+
         $icon = isset($values['icon']) ? (string) $values['icon'] : 'folder-o';
 
         if (! array_key_exists($icon, FolderHelper::getIcons())) {

@@ -23,6 +23,13 @@
         Array.prototype.forEach.call(nodes, function (node) {
             var id = node.getAttribute('data-folder');
 
+            // init() runs again on ajaxComplete, so a folder that is already wired is skipped.
+            if (node.hasAttribute('data-sf-ready')) {
+                return;
+            }
+
+            node.setAttribute('data-sf-ready', '1');
+
             if (closed.indexOf(id) !== -1) {
                 node.removeAttribute('open');
             }
@@ -37,7 +44,61 @@
                 }
 
                 write(current);
+                syncToggleAll();
             });
+        });
+
+        initToggleAll(nodes);
+    }
+
+    var toggleAll = null;
+    var allNodes = [];
+
+    // One button: "Collapse all" while any folder is open, "Expand all" once every folder is closed.
+    function syncToggleAll() {
+        if (!toggleAll) {
+            return;
+        }
+
+        var anyOpen = allNodes.some(function (node) {
+            return node.open;
+        });
+        var icon = toggleAll.querySelector('i');
+        var which = anyOpen ? 'collapse' : 'expand';
+
+        toggleAll.setAttribute('aria-expanded', anyOpen ? 'true' : 'false');
+        toggleAll.setAttribute('aria-label', toggleAll.getAttribute('data-' + which + '-tip').replace(/\.$/, ''));
+        toggleAll.setAttribute('title', toggleAll.getAttribute('data-' + which + '-tip'));
+        toggleAll.querySelector('span').textContent = toggleAll.getAttribute('data-' + which + '-label');
+        icon.className = 'fa fa-' + (anyOpen ? 'compress' : 'expand') + ' fa-fw';
+    }
+
+    function initToggleAll(nodes) {
+        toggleAll = document.querySelector('.sortafolders-toggle-all');
+        allNodes = Array.prototype.slice.call(nodes);
+
+        if (!toggleAll || allNodes.length === 0) {
+            return;
+        }
+
+        toggleAll.hidden = false;
+        syncToggleAll();
+
+        if (toggleAll.hasAttribute('data-sf-ready')) {
+            return;
+        }
+
+        toggleAll.setAttribute('data-sf-ready', '1');
+
+        // Each folder's own toggle listener saves the choice, so it survives a reload.
+        toggleAll.addEventListener('click', function () {
+            var open = toggleAll.getAttribute('aria-expanded') !== 'true';
+
+            allNodes.forEach(function (node) {
+                node.open = open;
+            });
+
+            syncToggleAll();
         });
     }
 
@@ -198,6 +259,68 @@
         moveCreationItem();
         moveTabItem();
         moveTabFolders();
+        watchForFolders();
+    }
+
+    // A page that draws the content after load (a skin, or Kanboard swapping content in) fires ajaxComplete, so the folders are wired then too.
+    document.addEventListener('ajaxComplete', init);
+
+    // Not every skin fires ajaxComplete, so watch for the folder list to appear for a few seconds after load.
+    function watchForFolders() {
+        if (typeof MutationObserver === 'undefined') {
+            return;
+        }
+
+        var observer = new MutationObserver(function () {
+            if (document.querySelector('.sortafolders-tree details[data-folder]:not([data-sf-ready])')) {
+                init();
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(document.documentElement, {childList: true, subtree: true});
+        window.setTimeout(function () {
+            observer.disconnect();
+        }, 10000);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+    } else {
+        run();
+    }
+})();
+
+// On a project page the folder badge sits inline after the project name in the page title.
+(function () {
+    function place() {
+        // Skins that draw their own title (Redshift) place the badge themselves, so only core's title is handled here.
+        var title = document.querySelector('header .title-container h1 .title');
+        var badge = document.querySelector('.project-header > .sortafolders-badge');
+
+        if (!title || !badge) {
+            return false;
+        }
+
+        title.appendChild(badge);
+        return true;
+    }
+
+    function run() {
+        if (place() || typeof MutationObserver === 'undefined') {
+            return;
+        }
+
+        var observer = new MutationObserver(function () {
+            if (place()) {
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(document.documentElement, {childList: true, subtree: true});
+        window.setTimeout(function () {
+            observer.disconnect();
+        }, 10000);
     }
 
     if (document.readyState === 'loading') {

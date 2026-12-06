@@ -46,7 +46,16 @@
                 <?= $this->sortaFolders->summaryText($project_count, $totals) ?>
             </div>
             <div class="table-list-header-menu">
-                <?= $this->render('SortaFolders:folder/sort_menu', array('paginator' => $paginator)) ?>
+                <button type="button" class="sortafolders-toggle-all" hidden
+                    aria-expanded="true"
+                    aria-label="<?= $this->text->e($this->sortaFolders->t('Collapse all folders')) ?>"
+                    title="<?= $this->text->e($this->sortaFolders->t('Collapse all folders.')) ?>"
+                    data-collapse-label="<?= $this->text->e($this->sortaFolders->t('Collapse all')) ?>"
+                    data-expand-label="<?= $this->text->e($this->sortaFolders->t('Expand all')) ?>"
+                    data-collapse-tip="<?= $this->text->e($this->sortaFolders->t('Collapse all folders.')) ?>"
+                    data-expand-tip="<?= $this->text->e($this->sortaFolders->t('Expand all folders.')) ?>"
+                    ><i class="fa fa-compress fa-fw" aria-hidden="true"></i> <span><?= $this->text->e($this->sortaFolders->t('Collapse all')) ?></span></button>
+                <?=$this->render('SortaFolders:folder/sort_menu', array('paginator' => $paginator)) ?>
             </div>
         </div>
 

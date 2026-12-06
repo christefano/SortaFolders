@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Folder link on project page</title><style>
+:root{--bg:#f5f5f5;--card:#fff;--text:#333;--muted:#777;--border:#ddd;--link:#36c;--hl:#fff8d6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1f21;--card:#2a2d30;--text:#ddd;--muted:#999;--border:#444;--link:#8ab4ff;--hl:#3b3820}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.note{background:var(--hl);border-left:4px solid #e0b000;padding:.6em 1em;margin:0;font-size:13px}
+.wrap{max-width:900px;margin:1.5em auto;padding:0 16px}
+.page-header{border-bottom:1px solid var(--border);margin-bottom:1em;padding-bottom:.4em}
+.page-header h2{margin:0;font-size:1.5em}
+.path{margin:.25em 0 0;font-size:.9em;color:var(--muted)}
+.list{background:var(--card);border:1px solid var(--border)}
+.row{padding:.6em 1em;border-bottom:1px solid var(--border);display:flex;gap:.6em;align-items:baseline;flex-wrap:wrap}
+.row:last-child{border-bottom:0}.row.child{padding-left:2.4em}.row.grand{padding-left:3.8em}
+.count{color:var(--muted);font-size:.85em}
+.fa{display:inline-block;width:1.2em;color:var(--muted)}
+.tip{position:relative}
+.tabs{display:flex;gap:1.2em;border-bottom:1px solid var(--border);margin-bottom:1em;padding-bottom:.4em}
+.tabs span{color:var(--muted)}.tabs .on{color:var(--text);font-weight:bold}
+.meta{background:var(--card);border:1px solid var(--border);padding:.8em 1em;margin-bottom:1em}
+.meta dt{float:left;clear:left;width:7em;color:var(--muted)}.meta dd{margin:0 0 .3em 7em}
+.chip{display:inline-block;border:1px solid var(--border);border-radius:3px;padding:0 .5em;background:var(--hl)}</style></head><body>
+<p class="note"><strong>Mockup:</strong> the project's folder path links to the folder, plus a sidebar entry.</p><div class="wrap"><div class="tabs"><span>Overview</span><span class="on">Board</span><span>Activity</span></div>
+<div class="page-header"><h2>Project Alpha</h2>
+<p class="path"><a class="chip" href="#">&#128193; Folder 1 / Folder 2</a> <span>(click to open the folder)</span></p></div>
+<dl class="meta"><dt>Folder</dt><dd><a href="#">Folder 1</a> / <a href="#">Folder 2</a></dd>
+<dt>Owner</dt><dd>Christo</dd><dt>Open tasks</dt><dd>6</dd></dl>
+<p class="count">Also a project sidebar link: <a href="#">View folder</a> beside the existing <a href="#">Edit folder</a>.</p>
+<div class="list"><div class="row"><strong>Project sidebar</strong></div>
+<div class="row"><a href="#">Summary</a></div><div class="row"><a href="#">Edit folder</a></div><div class="row"><a href="#"><strong>View folder</strong></a></div></div></div></body></html>

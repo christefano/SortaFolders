@@ -12,7 +12,7 @@
 }
 
 
-/* On a project's board the badge sits at the far right, level with the view tabs. */
+/* On a project's page the badge moves inline after the project name in the page title (sortafolders.js). Until then it floats right. */
 .project-header > .sortafolders-badge {
     float: right;
     margin: 4px 0 0 0.5em;
@@ -22,22 +22,35 @@
     display: flow-root;
 }
 
+header .title > .sortafolders-badge {
+    float: none;
+    margin: 0 0 0 0.6em;
+}
+
 .sortafolders-count {
     margin-left: 0.5em;
     color: var(--color-primary);
     font-weight: normal;
 }
 
+/* Nested rows step in a little, with a guide line in core's row separator color so the nesting stays visible. */
 .sortafolders-children {
-    margin-left: 1.5em;
+    margin-left: 1em;
+    border-left: 1px solid var(--table-list-border-color);
 }
 
+/* A folder bar is a plain core row: same padding, separator, and hover. Its name stays bold. */
 summary.sortafolders-folder {
     display: block;
     position: relative;
-    margin-top: 1em;
     padding-right: 2.5em;
     cursor: pointer;
+    line-height: 23px;
+}
+
+summary.sortafolders-folder:focus-visible {
+    outline: 2px solid var(--link-color-primary);
+    outline-offset: -2px;
 }
 
 /* The tiny disclosure triangle at the far right of the folder bar: points right when closed, down when open. Decorative, since the browser already announces a summary as expandable. */
@@ -66,7 +79,7 @@ details[open] > summary.sortafolders-folder::after {
     align-items: center;
     gap: 0 1em;
     margin: 0.2em 0 0 1.5em;
-    font-size: 0.9em;
+    font-size: 1em;
 }
 
 .sortafolders-extra {
@@ -133,7 +146,7 @@ select[name="sortafolders_folder_id"] {
 
 .sortafolders-meta {
     color: var(--color-primary);
-    font-size: 0.9em;
+    font-size: 1em;
     font-weight: normal;
 }
 
@@ -153,8 +166,30 @@ li.sortafolders-meta {
 }
 
 .table-list-header-menu > a,
-.table-list-header-menu > .dropdown {
+.table-list-header-menu > .dropdown,
+.table-list-header-menu > .sortafolders-toggle-all {
     margin-left: 1em;
+}
+
+/* The expand and collapse all button looks like the Sort link beside it. */
+.sortafolders-toggle-all {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 500;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+.sortafolders-toggle-all[hidden] {
+    display: none;
+}
+
+.sortafolders-toggle-all:hover,
+.sortafolders-toggle-all:focus-visible {
+    color: #767676;
 }
 
 .sortafolders-motd {
@@ -182,7 +217,7 @@ li.sortafolders-meta {
 .sortafolders-light {
     display: inline-block;
     margin-left: 0.4em;
-    font-size: 0.9em;
+    font-size: 1em;
 }
 
 .sortafolders-light-red { color: #b71c1c; }
@@ -209,7 +244,7 @@ li.sortafolders-meta {
 .sortafolders-tabs .views-switcher-component { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; margin: 0; }
 .sortafolders-tabs .views { margin: 0; }
 .sortafolders-tabs .views li.active a, .sortafolders-tabs .views a[aria-current] { font-weight: 700; }
-.sortafolders-clear { font-size: 0.9em; }
+.sortafolders-clear { font-size: 1em; }
 
 .sortafolders-note { margin: 0.25em 0 1em 1.5em; padding: 0.5em 0.75em; }
 .sortafolders-note { display: flex; align-items: baseline; gap: 1em; color: var(--color-primary); border-left: 4px solid transparent; background: color-mix(in srgb, currentColor 5%, transparent); }
@@ -220,19 +255,19 @@ li.sortafolders-meta {
 .sortafolders-note-red, .sortafolders-note-yellow, .sortafolders-note-green { border-left-color: var(--sf-flag); background: color-mix(in srgb, var(--sf-flag) 8%, transparent); }
 .sortafolders-note-red .fa, .sortafolders-note-yellow .fa, .sortafolders-note-green .fa { color: var(--sf-flag); }
 .sortafolders-note-main { flex: 1; min-width: 0; }
-.sortafolders-note-aside { flex: none; white-space: nowrap; font-size: 0.85em; }
+.sortafolders-note-aside { flex: none; white-space: nowrap; font-size: 1em; }
 .sortafolders-note-aside > * { margin-left: 1em; }
 .sortafolders-note-aside a { text-decoration: underline; }
 /* The Access report on the settings page. */
 .sortafolders-who { display: inline-block; margin: 0 1em 0.15em 0; white-space: nowrap; }
 .sortafolders-src { margin-left: 0.2em; }
-.sortafolders-legend { margin: 0.5em 0 1em; font-size: 0.9em; }
+.sortafolders-legend { margin: 0.5em 0 1em; font-size: 1em; }
 .sortafolders-legend .fa { margin-left: 1em; }
 .sortafolders-none { opacity: 0.7; }
 /* The breadcrumb is the page title, so it keeps the heading's size. */
 .sortafolders-path { font-weight: normal; }
 /* The author and date sit inline at the end of the note text. */
-.sortafolders-note-by { margin-left: 0.5em; font-size: 0.85em; white-space: nowrap; }
+.sortafolders-note-by { margin-left: 0.5em; font-size: 1em; white-space: nowrap; }
 /* A folder with no note has only the links, so they sit at the left edge. */
 .sortafolders-note-bare .sortafolders-note-aside > :first-child { margin-left: 0; }
 
@@ -246,7 +281,7 @@ li.sortafolders-meta {
     flex-wrap: wrap;
     gap: 0 1.25em;
     margin-top: 0.2em;
-    font-size: 0.85em;
+    font-size: 1em;
     opacity: 0.85;
 }
 
@@ -286,9 +321,14 @@ summary.sortafolders-folder .sortafolders-meta { display: inline-block; vertical
 .sortafolders-tab-caret { display: inline-flex; align-items: center; margin-left: 0.3em; }
 .sortafolders-tab-caret > a.dropdown-menu { padding: 0 0.2em; text-decoration: none; }
 
-/* Zebra stripes on the folder and project rows: every second row among its siblings. */
-.sortafolders-tree .sortafolders-project:nth-child(even),
-.sortafolders-tree .sortafolders-node:nth-child(even) > .sortafolders-folder { background: color-mix(in srgb, currentColor 6%, transparent); }
+/* Rows take core's stripes and hover. A folder bar is the first child of its own details element, so it would always count as odd: keep it flat until hovered. */
+.sortafolders-tree summary.sortafolders-folder:not(:hover) { background: none; }
 
 /* The View folder link sits first in the line under a folder's bar, so nothing interactive sits inside the bar. */
-.sortafolders-note-view { flex: none; font-size: 0.85em; white-space: nowrap; }
+.sortafolders-note-view { flex: none; font-size: 1em; white-space: nowrap; }
+
+/* Core shrinks every table to 0.9em. Table text matches the text around it. */
+.sortafolders-table { font-size: 1em; }
+
+/* Core shrinks .table-list to 0.85em. The folder and project lists match the text around them. */
+.sortafolders-tree { font-size: 1em; }

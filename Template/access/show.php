@@ -9,7 +9,7 @@
 <?php if (empty($grants)): ?>
     <p><?= $this->sortaFolders->t('Nobody has access through this folder yet.') ?></p>
 <?php else: ?>
-    <table class="table-striped">
+    <table class="table-striped sortafolders-table">
         <tr>
             <th><?= t('User or group') ?></th>
             <th><?= t('Role') ?></th>

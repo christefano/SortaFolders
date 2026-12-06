@@ -5,6 +5,7 @@ This is SortaFolders v1.0.2, released as `SortaFolders-v1.0.2.zip`.
 ## Requirements
 
 - Kanboard >= 1.2.54.
+- Tested up to Kanboard 1.2.58.
 - MySQL, MariaDB, or SQLite. The plugin adds four tables, `sortafolders_groups`, `sortafolders_access`, `sortafolders_access_applied` and `sortafolders_notes`, the first time it loads.
 
 

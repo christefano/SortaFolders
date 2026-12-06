@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clickable folder names</title><style>
+:root{--bg:#f5f5f5;--card:#fff;--text:#333;--muted:#777;--border:#ddd;--link:#36c;--hl:#fff8d6}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1f21;--card:#2a2d30;--text:#ddd;--muted:#999;--border:#444;--link:#8ab4ff;--hl:#3b3820}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,Helvetica,Arial,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.note{background:var(--hl);border-left:4px solid #e0b000;padding:.6em 1em;margin:0;font-size:13px}
+.wrap{max-width:900px;margin:1.5em auto;padding:0 16px}
+.page-header{border-bottom:1px solid var(--border);margin-bottom:1em;padding-bottom:.4em}
+.page-header h2{margin:0;font-size:1.5em}
+.path{margin:.25em 0 0;font-size:.9em;color:var(--muted)}
+.list{background:var(--card);border:1px solid var(--border)}
+.row{padding:.6em 1em;border-bottom:1px solid var(--border);display:flex;gap:.6em;align-items:baseline;flex-wrap:wrap}
+.row:last-child{border-bottom:0}.row.child{padding-left:2.4em}.row.grand{padding-left:3.8em}
+.count{color:var(--muted);font-size:.85em}
+.fa{display:inline-block;width:1.2em;color:var(--muted)}
+.tip{position:relative}
+</style></head><body>
+<p class="note"><strong>Mockup:</strong> folder names and breadcrumb parts become links.</p><div class="wrap"><div class="page-header"><h2>My folders (3)</h2></div>
+<div class="list">
+<div class="row"><span class="fa">&#128193;</span><strong><a href="#">Folder 1</a></strong><small class="count">2 active projects. 14 open tasks.</small></div>
+<div class="row child"><span class="fa">&#128193;</span><strong><a href="#">Folder 1 / Folder 2</a></strong><small class="count">1 active project. 6 open tasks.</small></div>
+<div class="row grand"><span>Project Alpha</span><small class="count">6 open</small></div>
+<div class="row child"><span>Project Beta</span><small class="count">8 open</small></div>
+<div class="row"><span class="fa">&#128193;</span><strong><a href="#">Folder 3</a></strong><small class="count">1 active project.</small></div>
+</div>
+<p class="count">Hover a folder name: it underlines and opens <code>/folders/11</code>. The same names are links in the breadcrumb under the title.</p>
+<div class="page-header" style="margin-top:2em"><h2>Everything for <strong>Folder 1 / Folder 2</strong></h2>
+<p class="path"><a href="#">Project folders</a> &rsaquo; <a href="#">Folder 1</a> / <strong>Folder 2</strong></p></div>
+<p class="count">Breadcrumb: each part is a link to that folder, so you can jump up a level.</p></div></body></html>

@@ -18,7 +18,7 @@
         <?php if (empty($items)): ?>
             <p class="alert"><?= $this->sortaFolders->t('There is no folder yet.') ?></p>
         <?php else: ?>
-            <table class="table-striped table-scrolling">
+            <table class="table-striped table-scrolling sortafolders-table">
                 <tr>
                     <th class="column-50"><?= $this->sortaFolders->t('Folder') ?></th>
                     <th class="column-15"><?= t('Projects') ?></th>
@@ -75,7 +75,7 @@
                 <i class="fa fa-user fa-fw" aria-hidden="true"></i> <?= $this->sortaFolders->t('added to a project by admin') ?>
                 <i class="fa fa-users fa-fw" aria-hidden="true"></i> <?= $this->sortaFolders->t('group added by admin') ?>
             </p>
-            <table class="table-striped table-scrolling">
+            <table class="table-striped table-scrolling sortafolders-table">
                 <tr>
                     <th class="column-25"><?= $this->sortaFolders->t('Folder') ?></th>
                     <th><?= t('Users and groups') ?></th>
